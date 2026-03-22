@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus — Kartikeya Nainkhwal</title>
+    <meta name="description" content="Nexus — The Ultimate B2B SaaS Foundation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <section class="detail-page">
+        <div class="detail-content">
+
+            <div class="detail-nav">
+                <a href="index.html#work" class="back magnetic">← Back to Work</a>
+                <span class="detail-num">03 / 03</span>
+            </div>
+
+            <div class="detail-hero">
+                <span class="detail-tag">B2B SaaS</span>
+                <h1 class="detail-title">Nexus</h1>
+                <p class="detail-subtitle">A state-of-the-art, multi-tenant B2B SaaS platform consolidating Project Management, Financial Intelligence, AI-Powered Documentation, and Real-Time Collaboration down to a premium glassmorphic interface.</p>
+            </div>
+
+            <div class="detail-banner saas">
+                <div class="detail-banner-inner">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 18l18-14 18 14v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V18z"/><polyline points="18 44 18 24 30 24 30 44"/></svg>
+                    <span>SaaS Architecture</span>
+                </div>
+            </div>
+
+            <div class="detail-meta">
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Role</span>
+                    <span class="detail-meta-value">Architect / Full-Stack Developer</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Type</span>
+                    <span class="detail-meta-value">SaaS Foundation</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Stack</span>
+                    <span class="detail-meta-value">Next.js 14, PostgreSQL</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Status</span>
+                    <span class="detail-meta-value">Development Ready</span>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Overview</h2>
+                <div class="detail-text">
+                    <p>Nexus is the ultimate foundation for high-performance teams. More than just project management, it acts as a central operating system offering secure sandboxed workspaces, granular Advanced Form Access Controls (RBAC), and a premium glassmorphism aesthetic.</p>
+                    <p>At its core, Nexus provides deeply collaborative project management integrated with Financial Intelligence suites mapping lifecycles of invoices and expenditures directly beside active tasks.</p>
+                    <p>Moreover, Nexus pushes modern tech boundaries via its Block-Based Text Editor (Tiptap). Highlighting text initiates an AI Smart-Extraction (Powered optionally by Groq/OpenAI), converting freeform action items directly into visually trackable, animated Kanban boards.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Key Features</h2>
+                <div class="detail-features-grid">
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">01</span>
+                        <h3>Multi-Tenant Security</h3>
+                        <p>Isolated organizational workspaces allowing users to seamlessly switch logic between numerous independent companies, fortified by granular Owner/Admin/Member role hierarchies and project-level governance.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">02</span>
+                        <h3>AI-Enhanced Tiptap Editor</h3>
+                        <p>Notion-styled block formatting heavily supercharged by AI tools capable of natively parsing project briefs, identifying contexts, and automatically initiating workflow processes.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">03</span>
+                        <h3>Intuitive Kanban Modules</h3>
+                        <p>Beautiful animated drag-and-drop collaborative interfaces, proactively surfacing assignment requests, dynamic branded emojis, and fully customizable visual tagging systems.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">04</span>
+                        <h3>Financial Intelligence</h3>
+                        <p>Full lifecycle invoice handling embedded tightly against project stages coupled directly with live Dashboards plotting overhead costs, global gateway connections (Stripe/Razorpay), and strict Admin-only lockdowns over fiscal domains.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Architecture & Technical Decisions</h2>
+                <div class="detail-text">
+                    <p>Fully utilizing the powers introduced in <strong>Next.js 14 (App Router)</strong>, handling complex Server Actions and Edge APIs entirely integrated inside a single scalable monorepo architecture.</p>
+                    <p>The foundation is deeply tied into <strong>PostgreSQL</strong> backed securely by <strong>Prisma ORM</strong>, granting immaculate type-safety propagating end-to-end natively across server schemas straight down to the interface layers. Authentication loops harness NextAuth v5.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Tech Stack</h2>
+                <div class="detail-stack-grid">
+                    <div class="detail-stack-group">
+                        <h4>Frontend</h4>
+                        <div class="stags"><span>Next.js 14</span><span>Tailwind CSS</span><span>Framer Motion</span><span>Shadcn/UI</span><span>Recharts</span><span>Tiptap</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Backend</h4>
+                        <div class="stags"><span>Next.js API</span><span>NextAuth v5</span><span>Prisma</span><span>AI SDK</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Database</h4>
+                        <div class="stags"><span>PostgreSQL</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Services</h4>
+                        <div class="stags"><span>Stripe</span><span>Razorpay</span><span>Groq/OpenAI</span><span>Resend</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-bottom-nav">
+                <a href="aerolith.html" class="detail-bottom-link">← Previous: AEROLITH</a>
+                <a href="index.html#work" class="detail-bottom-link">Back to Work ↗</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

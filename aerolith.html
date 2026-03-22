@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEROLITH — Kartikeya Nainkhwal</title>
+    <meta name="description" content="AEROLITH — A Premium Full-Stack E-Commerce Platform — Built for Real Business">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <section class="detail-page">
+        <div class="detail-content">
+
+            <div class="detail-nav">
+                <a href="index.html#work" class="back magnetic">← Back to Work</a>
+                <span class="detail-num">02 / 03</span>
+            </div>
+
+            <div class="detail-hero">
+                <span class="detail-tag">Full-Stack E-Commerce</span>
+                <h1 class="detail-title">AEROLITH</h1>
+                <p class="detail-subtitle">A premium, production-deployed full-stack e-commerce platform built for high-value online retail, featuring an immersive 3D UI, solid state management, and real-time business integrations.</p>
+            </div>
+
+            <div class="detail-banner ecommerce">
+                <div class="detail-banner-inner">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="42" r="3"/><circle cx="38" cy="42" r="3"/><path d="M2 2h8l5.36 26.78a4 4 0 0 0 3.98 3.22h19.44a4 4 0 0 0 3.98-3.22L46 12H12"/></svg>
+                    <span>E-Commerce Store</span>
+                </div>
+            </div>
+
+            <div class="detail-meta">
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Role</span>
+                    <span class="detail-meta-value">Full-Stack Developer</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Type</span>
+                    <span class="detail-meta-value">E-Commerce Platform</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Stack</span>
+                    <span class="detail-meta-value">MERN, Redux, Spline 3D</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Status</span>
+                    <span class="detail-meta-value">Production Deployed</span>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Overview</h2>
+                <div class="detail-text">
+                    <p>AEROLITH is not a simple tutorial clone — it's a comprehensive business system built from the ground up for real-world retail constraints. It empowers businesses with a fully functional control center while providing customers an unforgettable shopping experience.</p>
+                    <p>On the customer side, the application offers an immersive, interactive 3D UI powered by Spline, fluid Framer Motion transitions, real-time product discovery, and flawless state management with Redux Toolkit. Checkout is secured through a robust Razorpay gateway integration, managing real transactions.</p>
+                    <p>On the administrative side, business owners are provided with rich ApexCharts-powered revenue analytics, complete CRUD inventory control, multi-stepped order fulfillment flows, and coupon campaign management. Notifications via Email and WhatsApp (Twilio) keep both consumers and admins heavily connected.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Key Features</h2>
+                <div class="detail-features-grid">
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">01</span>
+                        <h3>Immersive 3D Experience</h3>
+                        <p>Interactive WebGL homepage elements via Spline and fluid, physics-based page transitions powered by Framer Motion, delivering a true high-fidelity UI.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">02</span>
+                        <h3>Robust State Management</h3>
+                        <p>Optimized data fetching, API caching, and complex live cart logic heavily utilizing Redux Toolkit + RTK Query for absolute frontend reliability.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">03</span>
+                        <h3>Admin Command Center</h3>
+                        <p>Comprehensive dashboard displaying real-time revenue analytics via ApexCharts, category/product management, order status manipulation, and user access control.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">04</span>
+                        <h3>Real-World Notifications</h3>
+                        <p>Integrated automated order affirmations via NodeMailer (PDF invoices) and immediate Twilio WhatsApp notifications for active process alerting.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Architecture & Technical Decisions</h2>
+                <div class="detail-text">
+                    <p>The platform separates responsibilities cleanly, running a scalable <strong>React (Vite)</strong> frontend and a secure <strong>Node/Express</strong> API. Authentication covers modern OAuth (Google) combined with traditional JWT schemas. Secure production-grade endpoints manage interactions between the Razorpay SDK, server-side notification hooks, and database schemas.</p>
+                    <p>Media scaling is aggressively tackled by offloading product asset storage to <strong>Cloudinary</strong>, eliminating server bottleneck risks over heavy image uploads from the admin dashboard.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Tech Stack</h2>
+                <div class="detail-stack-grid">
+                    <div class="detail-stack-group">
+                        <h4>Frontend</h4>
+                        <div class="stags"><span>React</span><span>Redux Toolkit</span><span>Tailwind CSS</span><span>Framer Motion</span><span>Spline (WebGL)</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Backend</h4>
+                        <div class="stags"><span>Node.js</span><span>Express.js</span><span>JWT/Bcrypt</span><span>Mongoose</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Tools</h4>
+                        <div class="stags"><span>MongoDB Atlas</span><span>Vercel</span><span>Railway</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Integrations</h4>
+                        <div class="stags"><span>Razorpay</span><span>Twilio</span><span>Nodemailer</span><span>Cloudinary</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-bottom-nav">
+                <a href="healthaxis.html" class="detail-bottom-link">← Previous: HealthAxis</a>
+                <a href="nexus.html" class="detail-bottom-link">Next: Nexus →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

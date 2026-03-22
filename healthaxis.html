@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthAxis — Kartikeya Nainkhwal</title>
+    <meta name="description" content="HealthAxis — A production-grade healthcare management platform built with React, Node.js, and MongoDB.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <!-- Grain overlay -->
+    <div class="grain"></div>
+
+    <!-- Custom cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <!-- Project Detail Page -->
+    <section class="detail-page">
+        <div class="detail-content">
+
+            <!-- Navigation -->
+            <div class="detail-nav">
+                <a href="index.html#work" class="back magnetic">← Back to Work</a>
+                <span class="detail-num">01 / 03</span>
+            </div>
+
+            <!-- Hero -->
+            <div class="detail-hero">
+                <span class="detail-tag">Full-Stack Healthcare Platform</span>
+                <h1 class="detail-title">HealthAxis</h1>
+                <p class="detail-subtitle">A production-grade healthcare management system enabling patients to discover doctors, book appointments, process payments, and manage medical interactions — all from one platform.</p>
+            </div>
+
+            <!-- Visual Banner -->
+            <div class="detail-banner healthaxis">
+                <div class="detail-banner-inner">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 44C24 44 4 32 4 18a8 8 0 0 1 8-8c3.4 0 6.3 1.8 8 4.4V12h8v2.4C29.7 11.8 32.6 10 36 10a8 8 0 0 1 8 8c0 14-20 26-20 26z"/></svg>
+                    <span>Healthcare Platform</span>
+                </div>
+            </div>
+
+            <!-- Meta Row -->
+            <div class="detail-meta">
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Role</span>
+                    <span class="detail-meta-value">Full-Stack Developer</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Type</span>
+                    <span class="detail-meta-value">End-to-End Platform</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Stack</span>
+                    <span class="detail-meta-value">MERN + Cloud Services</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Status</span>
+                    <span class="detail-meta-value">Production Ready</span>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <div class="detail-section">
+                <h2 class="detail-section-title">Overview</h2>
+                <div class="detail-text">
+                    <p>HealthAxis is a comprehensive, production-ready healthcare management platform designed to digitize the entire patient-doctor interaction lifecycle. The system serves three distinct user roles — <strong>Patients</strong>, <strong>Doctors</strong>, and <strong>Administrators</strong> — each with dedicated dashboards and feature sets.</p>
+                    <p>Patients can browse verified doctors by specialty, check real-time availability, book appointments, and make secure payments through Razorpay. Doctors receive instant notifications, manage their schedules, generate digital prescriptions, and track revenue analytics. Administrators have platform-wide control over user management, appointment oversight, and system monitoring.</p>
+                    <p>The platform was built with a focus on security, scalability, and real-world usability — handling sensitive medical data with proper encryption, authentication, and role-based access control throughout.</p>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="detail-section">
+                <h2 class="detail-section-title">Key Features</h2>
+                <div class="detail-features-grid">
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">01</span>
+                        <h3>Authentication & Authorization</h3>
+                        <p>Secure JWT-based authentication with bcrypt password hashing. Role-based access control ensures patients, doctors, and admins see only what they should. Session management with refresh tokens for persistent login.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">02</span>
+                        <h3>Appointment Booking System</h3>
+                        <p>Real-time doctor availability with slot-based booking. Patients can view doctor profiles, specializations, fees, and available time slots. Automatic slot blocking prevents double-booking conflicts.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">03</span>
+                        <h3>Payment Integration</h3>
+                        <p>Razorpay payment gateway for secure appointment fee processing. Automated refund logic handles cancellations gracefully. Complete payment history tracking for both patients and doctors.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">04</span>
+                        <h3>Doctor Dashboard</h3>
+                        <p>Comprehensive dashboard with revenue analytics, appointment calendar, patient history, and digital prescription generation. Doctors can manage their profile, availability, and consultation fees.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">05</span>
+                        <h3>Multi-Environment Deployments</h3>
+                        <p>Fully configured CI/CD pipeline managing deployments across 17 distinct production iterations on Vercel, ensuring consistent uptime and robust application stability.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">06</span>
+                        <h3>Cloud File Management</h3>
+                        <p>Cloudinary integration for storing doctor profile images, medical documents, and prescription files. Optimized image delivery with automatic format conversion and responsive sizing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture -->
+            <div class="detail-section">
+                <h2 class="detail-section-title">Architecture & Technical Decisions</h2>
+                <div class="detail-text">
+                    <p>The frontend is built with <strong>React.js</strong> and <strong>Tailwind CSS</strong>, featuring a component-based architecture with custom hooks for state management. React Router handles client-side navigation with protected routes based on user roles.</p>
+                    <p>The backend runs on <strong>Node.js</strong> with <strong>Express.js</strong>, following a modular MVC pattern. RESTful API endpoints are organized by domain — auth, appointments, doctors, patients, and admin. Middleware layers handle authentication verification, role checking, input validation, and error handling.</p>
+                    <p><strong>MongoDB</strong> serves as the primary database, with Mongoose ODM for schema validation and relationship modeling. Database queries are optimized with proper indexing on frequently searched fields like doctor specializations and appointment dates.</p>
+                    <p>Third-party integrations include <strong>Razorpay</strong> for payments, <strong>Cloudinary</strong> for file storage, and automated deployment pipelines to <strong>Vercel</strong> — each wrapped in service layers for clean separation of concerns.</p>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="detail-section">
+                <h2 class="detail-section-title">Tech Stack</h2>
+                <div class="detail-stack-grid">
+                    <div class="detail-stack-group">
+                        <h4>Frontend</h4>
+                        <div class="stags"><span>React.js</span><span>Tailwind CSS</span><span>React Router</span><span>Axios</span><span>Context API</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Backend</h4>
+                        <div class="stags"><span>Node.js</span><span>Express.js</span><span>JWT</span><span>bcrypt</span><span>Multer</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Database</h4>
+                        <div class="stags"><span>MongoDB</span><span>Mongoose</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Services</h4>
+                        <div class="stags"><span>Razorpay</span><span>Cloudinary</span><span>Vercel</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenges -->
+            <div class="detail-section">
+                <h2 class="detail-section-title">Challenges & Solutions</h2>
+                <div class="detail-challenges">
+                    <div class="detail-challenge">
+                        <h3>Concurrent Booking Conflicts</h3>
+                        <p>Multiple patients could attempt to book the same time slot simultaneously. Implemented optimistic locking with MongoDB's atomic operations to prevent double-bookings while maintaining a smooth user experience.</p>
+                    </div>
+                    <div class="detail-challenge">
+                        <h3>Secure Payment Refunds</h3>
+                        <p>Handling automated refunds on appointment cancellations required careful state management. Built a transaction state machine that tracks payment lifecycle from initiation through completion or refund.</p>
+                    </div>
+                    <div class="detail-challenge">
+                        <h3>Role-Based UI Rendering</h3>
+                        <p>Three distinct user roles needed completely different dashboard experiences. Designed a flexible component architecture with role-aware routing and conditional rendering patterns.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="detail-bottom-nav">
+                <a href="index.html#work" class="detail-bottom-link">← All Projects</a>
+                <a href="aerolith.html" class="detail-bottom-link">Next: AEROLITH →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartikeya Nainkhwal — Full-Stack Developer</title>
+    <meta name="description" content="Full-Stack Developer building scalable web applications with React, Node.js & Cloud Architecture.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <span class="loader-letter">K</span>
+            <span class="loader-letter">N</span>
+        </div>
+        <div class="loader-line"></div>
+    </div>
+
+    <!-- Grain overlay -->
+    <div class="grain"></div>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Custom cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <!-- Floating dot nav -->
+    <nav class="float-nav" id="float-nav" aria-label="Section navigation">
+        <a href="#home"    class="fn-dot active" data-label="Home"    aria-label="Go to Home"></a>
+        <a href="#work"    class="fn-dot"         data-label="Work"    aria-label="Go to Work"></a>
+        <a href="#about"   class="fn-dot"         data-label="About"   aria-label="Go to About"></a>
+        <a href="#contact" class="fn-dot"         data-label="Contact" aria-label="Go to Contact"></a>
+    </nav>
+
+    <!-- ===== HOME ===== -->
+    <main class="home" id="home">
+
+        <!-- Ambient background glows -->
+        <div class="home-glow home-glow--a"></div>
+        <div class="home-glow home-glow--b"></div>
+
+        <!-- Left Column -->
+        <div class="left">
+            <div class="socials">
+                <a href="https://github.com/KartikeyaNainkhwal" target="_blank" aria-label="GitHub" class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/kartikeya-nainkhwal-6493402b0/" target="_blank" aria-label="LinkedIn" class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="mailto:kartikeyanainkhwal@gmail.com" aria-label="Email" class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </a>
+            </div>
+
+            <div class="vline"></div>
+
+            <div class="bio">
+                <div class="bio-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Open to opportunities</span>
+                </div>
+                <h2 class="bio-name">KARTIKEYA NAINKHWAL</h2>
+                <p class="bio-desc">
+                    Full-Stack Developer crafting scalable web applications with
+                    <span class="bio-highlight">React, Node.js & Cloud Architecture</span>
+                    — B.Tech CSE student at
+                    <span class="bio-highlight">IIT Bhilai</span>, Durg.
+                </p>
+                <p class="bio-role">Developer. Builder. Problem Solver.</p>
+            </div>
+
+            <span class="copy">© 2026</span>
+        </div>
+
+        <!-- Right: Giant Nav -->
+        <nav class="giant-nav">
+            <a href="#work" class="glink" data-hover="Selected Projects">
+                <span class="glink-text">WORK</span>
+            </a>
+            <a href="#about" class="glink" data-hover="Who I Am">
+                <span class="glink-text">ABOUT</span>
+            </a>
+            <a href="#contact" class="glink" data-hover="Let's Talk">
+                <span class="glink-text">CONTACT</span>
+            </a>
+        </nav>
+
+        <!-- Floating time widget -->
+        <div class="time-widget">
+            <span class="time-label">LOCAL TIME</span>
+            <span class="time-value" id="local-time">--:--</span>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="scroll-hint" aria-hidden="true">
+            <div class="scroll-hint-mouse">
+                <div class="scroll-hint-wheel"></div>
+            </div>
+            <span class="scroll-hint-label">Scroll</span>
+        </div>
+
+    </main>
+
+    <!-- ===== MARQUEE STRIP ===== -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">Full-Stack Development</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">React &amp; Next.js</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Node.js &amp; Express</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Production Architecture</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Available for Hire</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">IIT Bhilai</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">PostgreSQL &amp; MongoDB</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Cloud &amp; DevOps</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Full-Stack Development</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">React &amp; Next.js</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Node.js &amp; Express</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Production Architecture</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Available for Hire</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">IIT Bhilai</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">PostgreSQL &amp; MongoDB</span><span class="marquee-sep">✦</span>
+            <span class="marquee-item">Cloud &amp; DevOps</span><span class="marquee-sep">✦</span>
+        </div>
+    </div>
+
+    <!-- ===== WORK ===== -->
+    <section class="page" id="work">
+        <div class="page-content">
+            <div class="page-top">
+                <a href="#home" class="back">← Back</a>
+                <span class="page-count">3 Projects</span>
+            </div>
+            <h1 class="ptitle">WORK</h1>
+            <p class="page-intro">Selected projects I've designed and built end-to-end — from database modeling to pixel-perfect UI.</p>
+
+            <div class="projects">
+
+                <!-- Project 1 -->
+                <article class="proj" data-index="01">
+                  <a href="healthaxis.html" class="proj-link">
+                    <div class="proj-visual healthaxis">
+                        <img src="https://raw.githubusercontent.com/KartikeyaNainkhwal/HealthAxis/main/screenshots/HealthAxis1.png" alt="HealthAxis screenshot" class="proj-screenshot">
+                        <div class="proj-visual-year">2024</div>
+                    </div>
+                    <div class="proj-body">
+                        <div class="proj-top">
+                            <span class="proj-num">01</span>
+                            <span class="proj-tag">Full-Stack Platform</span>
+                        </div>
+                        <h2 class="proj-name">HealthAxis</h2>
+                        <p class="proj-desc">
+                            Production-grade healthcare platform enabling patients to discover doctors,
+                            book appointments, and manage medical interactions online.
+                        </p>
+                        <ul class="proj-features">
+                            <li>Secure JWT + bcrypt auth with role-based access (Patient / Doctor / Admin)</li>
+                            <li>Razorpay payments with automated refund logic on cancellation</li>
+                            <li>Doctor dashboard with daily schedule management & profile editor</li>
+                            <li>Cloudinary integration for doctor image uploads & media</li>
+                            <li>Scalable REST API with responsive React + Tailwind CSS frontend</li>
+                        </ul>
+                        <div class="proj-stack">
+                            <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Razorpay</span><span>Tailwind CSS</span><span>JWT</span><span>Cloudinary</span><span>Vercel</span>
+                        </div>
+                        <span class="proj-view">View Project Details <span class="proj-arrow">→</span></span>
+                    </div>
+                  </a>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="proj" data-index="02">
+                  <a href="aerolith.html" class="proj-link">
+                    <div class="proj-visual ecommerce">
+                        <img src="https://raw.githubusercontent.com/KartikeyaNainkhwal/AEROLITH/main/1.png" alt="AEROLITH screenshot" class="proj-screenshot">
+                        <div class="proj-visual-year">2024</div>
+                    </div>
+                    <div class="proj-body">
+                        <div class="proj-top">
+                            <span class="proj-num">02</span>
+                            <span class="proj-tag">Full-Stack Platform</span>
+                        </div>
+                        <h2 class="proj-name">AEROLITH</h2>
+                        <p class="proj-desc">
+                            A premium full-stack e-commerce platform built for high-value online retail
+                            with immersive 3D UI, secure payments, and full operational control.
+                        </p>
+                        <ul class="proj-features">
+                            <li>Immersive 3D UI via Spline + Framer Motion transitions</li>
+                            <li>Integrated Razorpay for production-grade payment flow</li>
+                            <li>Admin command center for revenue metrics and orders tracking</li>
+                            <li>Automated Nodemailer & Twilio WhatsApp notifications</li>
+                            <li>Redux Toolkit for scalable state management</li>
+                        </ul>
+                        <div class="proj-stack">
+                            <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Razorpay</span><span>Tailwind</span><span>Spline 3D</span>
+                        </div>
+                        <span class="proj-view">View Project Details <span class="proj-arrow">→</span></span>
+                    </div>
+                  </a>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="proj" data-index="03">
+                  <a href="nexus.html" class="proj-link">
+                    <div class="proj-visual saas">
+                        <img src="https://raw.githubusercontent.com/KartikeyaNainkhwal/Nexus/main/screenshots/Nexus1.png" alt="Nexus screenshot" class="proj-screenshot">
+                        <div class="proj-visual-year">2025</div>
+                    </div>
+                    <div class="proj-body">
+                        <div class="proj-top">
+                            <span class="proj-num">03</span>
+                            <span class="proj-tag">B2B SaaS</span>
+                        </div>
+                        <h2 class="proj-name">Nexus</h2>
+                        <p class="proj-desc">
+                            A multi-tenant B2B SaaS platform designed for high-performance teams, consolidating
+                            Project Management, Financial Intelligence, and AI Documentation.
+                        </p>
+                        <ul class="proj-features">
+                            <li>Multi-tenant architecture with sandboxed workspaces & global access</li>
+                            <li>Advanced RBAC for granular permissions across modules</li>
+                            <li>AI-enhanced documentation extracting Kanban tasks from rich text</li>
+                            <li>Lifecycle invoicing with global Stripe & Razorpay support</li>
+                            <li>Beautiful glassmorphism UI leveraging Framer Motion</li>
+                        </ul>
+                        <div class="proj-stack">
+                            <span>Next.js 14</span><span>PostgreSQL</span><span>Prisma</span><span>Tailwind</span><span>Stripe</span><span>AI SDK</span>
+                        </div>
+                        <span class="proj-view">View Project Details <span class="proj-arrow">→</span></span>
+                    </div>
+                  </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="page" id="about">
+        <div class="page-content">
+            <div class="page-top">
+                <a href="#home" class="back">← Back</a>
+            </div>
+            <h1 class="ptitle">ABOUT</h1>
+
+            <div class="about-hero">
+                <p class="about-big">
+                    I'm Kartikeya — a Full-Stack Developer and B.Tech Computer Science student
+                    at IIT Bhilai. I build scalable, production-grade
+                    web applications that solve real problems.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-col">
+                    <div class="about-block">
+                        <h3 class="about-label">Background</h3>
+                        <p class="about-p">
+                            I specialize in the modern JavaScript ecosystem — crafting responsive,
+                            pixel-perfect frontends with React and Tailwind CSS, and architecting
+                            robust backend systems with Node.js, Express, and databases like
+                            PostgreSQL and MongoDB.
+                        </p>
+                        <p class="about-p">
+                            I've built healthcare platforms with payment processing, e-commerce
+                            stores handling real-time inventory, and enterprise SaaS systems
+                            with multi-tenant architecture. Every project gets the same treatment:
+                            clean code, scalable architecture, and an obsession with UX.
+                        </p>
+                    </div>
+
+                    <div class="about-block">
+                        <h3 class="about-label">Education</h3>
+                        <div class="edu-item">
+                            <span class="edu-degree">B.Tech — Computer Science & Engineering</span>
+                            <span class="edu-school">Indian Institute of Technology, Bhilai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-col">
+                    <div class="about-block">
+                        <h3 class="about-label">Technical Skills</h3>
+                        <div class="skill-section">
+                            <h4>Languages</h4>
+                            <div class="stags"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Solidity</span><span>SQL</span><span>HTML/CSS</span></div>
+                        </div>
+                        <div class="skill-section">
+                            <h4>Frontend</h4>
+                            <div class="stags"><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>React Native</span></div>
+                        </div>
+                        <div class="skill-section">
+                            <h4>Backend</h4>
+                            <div class="stags"><span>Node.js</span><span>Express.js</span><span>FastAPI</span><span>GraphQL</span><span>Prisma</span></div>
+                        </div>
+                        <div class="skill-section">
+                            <h4>Database & Cloud</h4>
+                            <div class="stags"><span>MongoDB</span><span>PostgreSQL</span><span>Docker</span><span>AWS</span><span>Kubernetes</span></div>
+                        </div>
+                        <div class="skill-section">
+                            <h4>AI/ML & Blockchain</h4>
+                            <div class="stags"><span>PyTorch</span><span>NLP</span><span>Web3.js</span><span>Ethereum</span><span>Solana</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-num" data-target="3">0</span>
+                    <span class="stat-label">Production Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" data-target="12">0</span>
+                    <span class="stat-label">Technologies Used</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" data-target="5">0</span>
+                    <span class="stat-label">API Integrations</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" data-target="3">0</span>
+                    <span class="stat-label">Database Systems</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="page" id="contact">
+        <div class="contact-bg-text" aria-hidden="true">HELLO</div>
+        <div class="page-content">
+            <div class="page-top">
+                <a href="#home" class="back">← Back</a>
+            </div>
+            <h1 class="ptitle">CONTACT</h1>
+            <div class="contact-inner">
+                <p class="contact-lead">
+                    Have a project in mind? Looking for a developer who cares about
+                    code quality as much as user experience? Let's talk.
+                </p>
+                <a href="mailto:kartikeyanainkhwal@gmail.com" class="contact-email magnetic">
+                    kartikeyanainkhwal@gmail.com
+                </a>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <span class="contact-card-label">GitHub</span>
+                        <a href="https://github.com/KartikeyaNainkhwal" target="_blank" class="contact-card-link">github.com/KartikeyaNainkhwal ↗</a>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-card-label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/kartikeya-nainkhwal-6493402b0/" target="_blank" class="contact-card-link">linkedin.com/in/kartikeya-nainkhwal ↗</a>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-card-label">Location</span>
+                        <span class="contact-card-value">Durg, India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
