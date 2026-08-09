@@ -1,7 +1,9 @@
 {
-  "runtime": "static",
-  "port": 80,
+  "runtime": "nodejs@22",
+  "port": 3000,
   "withDatabase": false,
+  "buildCommands": ["npm install --no-save serve@14"],
   "deployFiles": ["./"],
+  "startCommand": "./node_modules/.bin/serve --no-clipboard --listen 3000 .",
   "ttlMinutes": 1440
 }
