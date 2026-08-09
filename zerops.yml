@@ -1,0 +1,16 @@
+# Build configuration for Zerops / Ephemera preview environments.
+# This is a plain static site, served by a tiny static file server.
+zerops:
+  - setup: app
+    build:
+      base: nodejs@22
+      buildCommands:
+        - npm install --no-save serve@14
+      deployFiles:
+        - ./
+    run:
+      base: nodejs@22
+      ports:
+        - port: 3000
+          httpSupport: true
+      start: ./node_modules/.bin/serve --no-clipboard --listen 3000 .
