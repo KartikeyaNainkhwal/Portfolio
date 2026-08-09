@@ -1,0 +1,7 @@
+{
+  "runtime": "static",
+  "port": 80,
+  "withDatabase": false,
+  "deployFiles": ["./"],
+  "ttlMinutes": 1440
+}
