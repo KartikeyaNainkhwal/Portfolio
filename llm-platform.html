@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed LLM Serving Platform — Kartikeya Nainkhwal</title>
+    <meta name="description" content="An LLM inference and serving platform built from scratch — paged KV caching, continuous batching, and a self-implemented Raft control plane.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <section class="detail-page">
+        <div class="detail-content">
+
+            <div class="detail-nav">
+                <a href="index.html#work" class="back magnetic">← Back to Builds</a>
+                <span class="detail-num">01 / 04</span>
+            </div>
+
+            <div class="detail-hero">
+                <span class="detail-tag">Distributed Systems / ML Infrastructure</span>
+                <h1 class="detail-title">Distributed LLM Serving Platform</h1>
+                <p class="detail-subtitle">An LLM inference and serving stack written from scratch — paged KV caching and continuous batching in the engine, and a self-implemented Raft control plane keeping a cluster of Dockerized workers consistent, routable, and fault-tolerant.</p>
+            </div>
+
+            <div class="detail-banner llm">
+                <div class="detail-banner-inner">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="10" r="6"/><circle cx="10" cy="38" r="6"/><circle cx="38" cy="38" r="6"/><path d="M21 15 13 33M27 15l8 18M16 38h16"/></svg>
+                    <span>Raft-Coordinated Inference Cluster</span>
+                </div>
+            </div>
+
+            <div class="detail-meta">
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Role</span>
+                    <span class="detail-meta-value">Sole Author — Engine &amp; Control Plane</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Type</span>
+                    <span class="detail-meta-value">Inference &amp; Serving Platform</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Stack</span>
+                    <span class="detail-meta-value">Python, C++/Go, Docker, Raft</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Built</span>
+                    <span class="detail-meta-value">From Scratch</span>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Overview</h2>
+                <div class="detail-text">
+                    <p>Most people serving open-weight models reach for an existing engine. I wanted to understand why those engines are shaped the way they are, so I built one — end to end, no serving framework underneath.</p>
+                    <p>The result has two halves. The <strong>data plane</strong> is an inference engine for open-weight models that streams tokens back as they are produced, manages attention state through a paged, block-based KV cache, and keeps the GPU busy with continuous batching. The <strong>control plane</strong> is a Raft implementation — leader election and log replication written from scratch — that tracks cluster membership, worker health, and where every conversation's KV cache actually lives.</p>
+                    <p>Those two halves together are what make the system more than a demo: a request can be routed to the worker that already holds its cache, and a worker can die mid-generation without any client noticing.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Results Under Failure</h2>
+                <div class="detail-metrics">
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">100</span>
+                        <span class="detail-metric-label">Concurrent streaming requests sustained across the cluster</span>
+                    </div>
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">3</span>
+                        <span class="detail-metric-label">Dockerized workers, one killed mid-generation during the test</span>
+                    </div>
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">0</span>
+                        <span class="detail-metric-label">Dropped requests — the cluster re-elects, re-routes, and completes every one</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Key Features</h2>
+                <div class="detail-features-grid">
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">01</span>
+                        <h3>Paged KV Caching</h3>
+                        <p>Attention state is stored in fixed-size blocks rather than one contiguous per-sequence buffer. Sequences grow by claiming new blocks, so memory is allocated to what is actually generated instead of a worst-case reservation — which is what makes high concurrency affordable.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">02</span>
+                        <h3>Continuous Batching</h3>
+                        <p>New requests are admitted directly into the running batch instead of waiting for the current one to drain. A request that arrives mid-generation starts producing tokens on the next step, so queueing delay does not scale with the longest sequence in flight.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">03</span>
+                        <h3>Self-Implemented Raft</h3>
+                        <p>Leader election and log replication written from scratch — no consensus library. The replicated log is the single source of truth for cluster membership, worker health, and KV-cache placement, so every worker agrees on the same view of the cluster.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">04</span>
+                        <h3>Cache-Aware Routing</h3>
+                        <p>Because cache placement lives in the replicated log, the router can send a follow-up turn to the worker that already holds that conversation's KV cache — turning what would be a full prefill into a continuation.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">05</span>
+                        <h3>Token Streaming</h3>
+                        <p>Tokens are streamed to the client as they are decoded rather than buffered until completion, so time-to-first-token stays low and the interface feels responsive under load.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">06</span>
+                        <h3>Demonstrated Fault Tolerance</h3>
+                        <p>The failure case is tested, not assumed: kill a worker mid-generation while 100 concurrent streams are in flight, and the cluster re-elects, re-routes the orphaned work, and completes every request with zero drops.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Architecture &amp; Technical Decisions</h2>
+                <div class="detail-text">
+                    <p><strong>Why separate the control plane from the data plane.</strong> Inference workers are stateful — they hold KV cache — which makes naive round-robin routing wasteful and failure handling ambiguous. Putting membership, health, and cache placement behind a replicated log means routing decisions are made against a view of the cluster every node agrees on, rather than whatever a single scheduler last observed.</p>
+                    <p><strong>Why implement Raft rather than import it.</strong> The point of the project was the mechanism. Writing leader election and log replication by hand meant confronting the parts that matter in practice — term handling, log matching, and what a leader may and may not commit — and it made the failure test above something I could reason about rather than trust.</p>
+                    <p><strong>Why paged caching and continuous batching together.</strong> They solve two halves of the same problem. Paging stops memory being reserved for tokens that may never be generated; continuous batching stops compute idling while a long sequence finishes. Either alone leaves the other resource stranded.</p>
+                    <p><strong>Deployment.</strong> Workers run as <strong>Docker</strong> containers so cluster membership changes — and deliberate failures — can be exercised repeatably rather than described theoretically.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Tech Stack</h2>
+                <div class="detail-stack-grid">
+                    <div class="detail-stack-group">
+                        <h4>Engine</h4>
+                        <div class="stags"><span>Python</span><span>C++/Go</span><span>Paged KV Cache</span><span>Continuous Batching</span><span>Token Streaming</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Control Plane</h4>
+                        <div class="stags"><span>Raft</span><span>Leader Election</span><span>Log Replication</span><span>Health Tracking</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Routing</h4>
+                        <div class="stags"><span>Cache-Aware Placement</span><span>Request Admission</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Infrastructure</h4>
+                        <div class="stags"><span>Docker</span><span>Open-Weight Models</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-bottom-nav">
+                <a href="index.html#work" class="detail-bottom-link">← All Builds</a>
+                <a href="nexus.html" class="detail-bottom-link">Next: Nexus →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

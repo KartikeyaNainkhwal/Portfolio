@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Learning for Thermoelectrics — Kartikeya Nainkhwal</title>
+    <meta name="description" content="An active-learning pipeline using Gaussian Process and Random Forest surrogates with Expected Improvement to find high-performing thermoelectric materials on under 0.5% of a 12-element space.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <section class="detail-page">
+        <div class="detail-content">
+
+            <div class="detail-nav">
+                <a href="index.html#work" class="back magnetic">← Back to Builds</a>
+                <span class="detail-num">04 / 04</span>
+            </div>
+
+            <div class="detail-hero">
+                <span class="detail-tag">Machine Learning / Research</span>
+                <h1 class="detail-title">Active Learning for Thermoelectrics</h1>
+                <p class="detail-subtitle">A materials-discovery pipeline that decides what to evaluate next. Using Gaussian Process and Random Forest surrogates under an Expected Improvement acquisition, it surfaced high-performing thermoelectric candidates while evaluating under 0.5% of a 12-element composition space.</p>
+            </div>
+
+            <div class="detail-banner ml">
+                <div class="detail-banner-inner">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 38C14 38 16 12 24 12s10 26 18 26"/><circle cx="24" cy="12" r="3"/><path d="M6 42h36"/></svg>
+                    <span>Bayesian Optimization Loop</span>
+                </div>
+            </div>
+
+            <div class="detail-meta">
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Role</span>
+                    <span class="detail-meta-value">Sole Author — Pipeline &amp; Analysis</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Type</span>
+                    <span class="detail-meta-value">Active Learning / Materials Discovery</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Surrogates</span>
+                    <span class="detail-meta-value">Gaussian Process, Random Forest</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Acquisition</span>
+                    <span class="detail-meta-value">Expected Improvement</span>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Overview</h2>
+                <div class="detail-text">
+                    <p>Searching a materials space exhaustively is not an option — every candidate costs an expensive evaluation. The interesting question is therefore not "which material is best" but "which material should I evaluate next, given what I already know".</p>
+                    <p>This pipeline answers that question in a loop. Surrogate models — a <strong>Gaussian Process</strong> and a <strong>Random Forest</strong> — fit the current observations and predict performance across the untested space along with their own uncertainty. An <strong>Expected Improvement</strong> acquisition function then picks the next candidate by balancing predicted performance against how much is still unknown there, and the loop repeats with the new observation folded in.</p>
+                    <p>Run over a 12-element composition space, it located high-performing thermoelectric candidates having evaluated <strong>under 0.5%</strong> of it. To check the method rather than trust it, I reproduced a 2026 <em>Advanced Materials</em> study using physics-informed features, then applied <strong>SHAP</strong> to turn the fitted model back into something interpretable: element-level design rules describing which constituents actually drive performance.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Results</h2>
+                <div class="detail-metrics">
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">&lt;0.5%</span>
+                        <span class="detail-metric-label">Of the composition space evaluated to find high-performing candidates</span>
+                    </div>
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">12</span>
+                        <span class="detail-metric-label">Element search space explored by the active-learning loop</span>
+                    </div>
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">2026</span>
+                        <span class="detail-metric-label"><em>Advanced Materials</em> study reproduced as a validation baseline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Key Features</h2>
+                <div class="detail-features-grid">
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">01</span>
+                        <h3>Dual Surrogate Models</h3>
+                        <p>A Gaussian Process for calibrated uncertainty on a small number of observations, and a Random Forest as a robustness check that does not assume the GP's smoothness — the two together guard against trusting one model's extrapolation.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">02</span>
+                        <h3>Expected Improvement Acquisition</h3>
+                        <p>Candidate selection is driven by Expected Improvement, which weighs predicted performance against predictive uncertainty — so the loop neither fixates on the current best region nor wanders through the space at random.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">03</span>
+                        <h3>Physics-Informed Features</h3>
+                        <p>Compositions are described by features grounded in the underlying physics rather than raw identifiers, which is what lets the surrogate generalize from very few observations.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">04</span>
+                        <h3>Reproduced Literature Baseline</h3>
+                        <p>A 2026 <em>Advanced Materials</em> study was reproduced with the same feature construction, giving the pipeline a published reference point to be checked against instead of only internal metrics.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">05</span>
+                        <h3>SHAP Interpretability</h3>
+                        <p>SHAP attributions convert the fitted surrogate into element-level design rules — surfacing which constituents drive predicted performance, so the output is a hypothesis a chemist can read, not just a ranking.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">06</span>
+                        <h3>Evaluation Budget as a Metric</h3>
+                        <p>The pipeline is judged on how little of the space it had to evaluate, not just on the best value found — which is the metric that matters when each evaluation is the expensive part.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Method &amp; Technical Decisions</h2>
+                <div class="detail-text">
+                    <p><strong>Why active learning rather than a single trained model.</strong> A one-shot model needs a large labelled dataset up front — exactly what is unavailable when labels come from expensive evaluations. Active learning inverts the problem: start with very little, and spend each new evaluation where it will reduce uncertainty or find performance.</p>
+                    <p><strong>Why a Gaussian Process at the centre.</strong> Expected Improvement needs a calibrated notion of uncertainty, not just a point prediction. A GP supplies a posterior mean and variance directly, which is what makes the acquisition function meaningful in the low-data regime this operates in.</p>
+                    <p><strong>Why a Random Forest alongside it.</strong> A GP's behaviour depends on its kernel assumptions. Running a Random Forest surrogate in parallel provides a check that the candidates being proposed are not an artifact of those assumptions.</p>
+                    <p><strong>Why SHAP at the end.</strong> A search that returns only "evaluate this composition" is a black box. Attributions turn the surrogate into element-level design rules, which makes the result something that can be argued with and built on rather than only acted on.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Tech Stack</h2>
+                <div class="detail-stack-grid">
+                    <div class="detail-stack-group">
+                        <h4>Modeling</h4>
+                        <div class="stags"><span>scikit-learn</span><span>Gaussian Processes</span><span>Random Forest</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Optimization</h4>
+                        <div class="stags"><span>Bayesian Optimization</span><span>Expected Improvement</span><span>Active Learning</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Interpretability</h4>
+                        <div class="stags"><span>SHAP</span><span>Explainable AI</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Language</h4>
+                        <div class="stags"><span>Python</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-bottom-nav">
+                <a href="reviewcode.html" class="detail-bottom-link">← Previous: ReviewCode</a>
+                <a href="index.html#work" class="detail-bottom-link">Back to Builds ↗</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

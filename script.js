@@ -11,9 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // LOADER
     // ==================
     const loader = document.getElementById('loader');
-    setTimeout(() => {
-        loader.classList.add('done');
-    }, 1500);
+    if (loader) {
+        setTimeout(() => {
+            loader.classList.add('done');
+        }, 1500);
+    }
 
     // ==================
     // CUSTOM CURSOR
@@ -40,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Hover states
     const hoverTargets = document.querySelectorAll(
-        'a, button, .glink, .social-icon, .stags span, .proj-stack span, .contact-card, .magnetic, .fn-dot'
+        'a, button, .glink, .social-icon, .stags span, .proj-stack span, .xp-stack span, .contact-card, .also-card, .magnetic, .fn-dot'
     );
     hoverTargets.forEach(el => {
         el.addEventListener('mouseenter', () => cursorEl.classList.add('hover'));
@@ -66,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressBar = document.getElementById('scroll-progress');
 
     function updateScrollProgress() {
+        if (!progressBar) return;
         const scrollTop    = window.scrollY;
         const docHeight    = document.documentElement.scrollHeight - window.innerHeight;
         const scrolled     = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
@@ -78,10 +81,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // FLOATING NAV
     // ==================
     const floatNav   = document.getElementById('float-nav');
-    const sections   = document.querySelectorAll('#home, #work, #about, #contact');
+    const sections   = document.querySelectorAll('#home, #experience, #work, #about, #contact');
     const fnDots     = document.querySelectorAll('.fn-dot');
 
     function updateFloatNav() {
+        if (!floatNav) return;
         const scrollY = window.scrollY;
 
         // Show after scrolling past 80% of viewport height
@@ -117,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // SCROLL REVEAL
     // ==================
     const revealEls = document.querySelectorAll(
-        '.proj, .about-grid, .about-hero, .stats-bar, .contact-inner'
+        '.proj, .xp, .also-card, .about-grid, .about-hero, .stats-bar, .contact-inner'
     );
 
     const revealObserver = new IntersectionObserver((entries) => {
@@ -152,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             current = target;
                             clearInterval(counter);
                         }
-                        num.textContent = Math.round(current);
+                        num.textContent = Math.round(current).toLocaleString('en-IN');
                     }, 16);
                 });
             }
@@ -284,6 +288,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==================
     document.querySelectorAll('.proj').forEach((proj, i) => {
         proj.style.transitionDelay = (i * 0.12) + 's';
+    });
+
+    // ==================
+    // EXPERIENCE STAGGER DELAY
+    // ==================
+    document.querySelectorAll('.xp').forEach((xp, i) => {
+        xp.style.transitionDelay = (i * 0.09) + 's';
     });
 
 });

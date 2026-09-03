@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus — Kartikeya Nainkhwal</title>
-    <meta name="description" content="Nexus — The Ultimate B2B SaaS Foundation">
+    <meta name="description" content="Nexus — a multi-tenant B2B SaaS platform with isolated workspaces, Kanban boards, a Notion-style editor, real-time sync over Pusher, and dual-gateway payments.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -22,14 +22,14 @@
         <div class="detail-content">
 
             <div class="detail-nav">
-                <a href="index.html#work" class="back magnetic">← Back to Work</a>
-                <span class="detail-num">03 / 03</span>
+                <a href="index.html#work" class="back magnetic">← Back to Builds</a>
+                <span class="detail-num">02 / 04</span>
             </div>
 
             <div class="detail-hero">
-                <span class="detail-tag">B2B SaaS</span>
+                <span class="detail-tag">Multi-Tenant B2B SaaS</span>
                 <h1 class="detail-title">Nexus</h1>
-                <p class="detail-subtitle">A state-of-the-art, multi-tenant B2B SaaS platform consolidating Project Management, Financial Intelligence, AI-Powered Documentation, and Real-Time Collaboration down to a premium glassmorphic interface.</p>
+                <p class="detail-subtitle">A multi-tenant B2B SaaS platform — 15,000+ lines across 20+ database models — giving every organization an isolated workspace that combines Kanban project management, a Notion-style rich-text editor, real-time collaboration, and billing.</p>
             </div>
 
             <div class="detail-banner saas">
@@ -46,24 +46,50 @@
                 </div>
                 <div class="detail-meta-item">
                     <span class="detail-meta-label">Type</span>
-                    <span class="detail-meta-value">SaaS Foundation</span>
+                    <span class="detail-meta-value">Multi-Tenant SaaS</span>
                 </div>
                 <div class="detail-meta-item">
                     <span class="detail-meta-label">Stack</span>
-                    <span class="detail-meta-value">Next.js 14, PostgreSQL</span>
+                    <span class="detail-meta-value">Next.js 14, TypeScript, PostgreSQL</span>
                 </div>
                 <div class="detail-meta-item">
-                    <span class="detail-meta-label">Status</span>
-                    <span class="detail-meta-value">Development Ready</span>
+                    <span class="detail-meta-label">Scale</span>
+                    <span class="detail-meta-value">15,000+ lines, 20+ models</span>
                 </div>
+            </div>
+
+            <div class="detail-links">
+                <a href="https://github.com/KartikeyaNainkhwal/Nexus" target="_blank" rel="noopener" class="detail-repo magnetic">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    View Repository ↗
+                </a>
             </div>
 
             <div class="detail-section">
                 <h2 class="detail-section-title">Overview</h2>
                 <div class="detail-text">
-                    <p>Nexus is the ultimate foundation for high-performance teams. More than just project management, it acts as a central operating system offering secure sandboxed workspaces, granular Advanced Form Access Controls (RBAC), and a premium glassmorphism aesthetic.</p>
-                    <p>At its core, Nexus provides deeply collaborative project management integrated with Financial Intelligence suites mapping lifecycles of invoices and expenditures directly beside active tasks.</p>
-                    <p>Moreover, Nexus pushes modern tech boundaries via its Block-Based Text Editor (Tiptap). Highlighting text initiates an AI Smart-Extraction (Powered optionally by Groq/OpenAI), converting freeform action items directly into visually trackable, animated Kanban boards.</p>
+                    <p>Nexus is a workspace for teams that treats the pieces normally split across three tools as one system: the board the work lives on, the documents describing it, and the invoices billed against it.</p>
+                    <p>Every organization gets a fully isolated workspace. A user can belong to several and switch between them, and a <strong>3-tier RBAC</strong> hierarchy — built on NextAuth v5 with OAuth — governs what each member can see and change, down to individual projects.</p>
+                    <p>The part I find most interesting is where the editor meets the board. Notes are written in a Notion-style block editor; a <strong>Groq</strong>-powered LLM stream reads that freeform text and extracts the action items buried in it, which land directly on the Kanban board as tasks. The meeting note becomes the plan without anyone re-typing it.</p>
+                    <p>Alongside that sits the commercial half — invoicing, billable time tracking, and payments through both Stripe and Razorpay — so a project's cost lives next to the work it came from rather than in a separate spreadsheet.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">By the Numbers</h2>
+                <div class="detail-metrics">
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">15,000+</span>
+                        <span class="detail-metric-label">Lines of TypeScript across the application</span>
+                    </div>
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">20+</span>
+                        <span class="detail-metric-label">Database models behind the multi-tenant schema</span>
+                    </div>
+                    <div class="detail-metric">
+                        <span class="detail-metric-num">3</span>
+                        <span class="detail-metric-label">RBAC tiers governing access across every module</span>
+                    </div>
                 </div>
             </div>
 
@@ -72,32 +98,45 @@
                 <div class="detail-features-grid">
                     <div class="detail-feature-card">
                         <span class="detail-feature-num">01</span>
-                        <h3>Multi-Tenant Security</h3>
-                        <p>Isolated organizational workspaces allowing users to seamlessly switch logic between numerous independent companies, fortified by granular Owner/Admin/Member role hierarchies and project-level governance.</p>
+                        <h3>Multi-Tenant Isolation</h3>
+                        <p>Each organization gets a sandboxed workspace with its own projects, documents, and billing. Users can belong to several and switch between them without data ever crossing the tenant boundary.</p>
                     </div>
                     <div class="detail-feature-card">
                         <span class="detail-feature-num">02</span>
-                        <h3>AI-Enhanced Tiptap Editor</h3>
-                        <p>Notion-styled block formatting heavily supercharged by AI tools capable of natively parsing project briefs, identifying contexts, and automatically initiating workflow processes.</p>
+                        <h3>3-Tier RBAC</h3>
+                        <p>An Owner / Admin / Member hierarchy built on NextAuth v5 and OAuth, applied at both the organization and the individual project level so permissions are granular rather than all-or-nothing.</p>
                     </div>
                     <div class="detail-feature-card">
                         <span class="detail-feature-num">03</span>
-                        <h3>Intuitive Kanban Modules</h3>
-                        <p>Beautiful animated drag-and-drop collaborative interfaces, proactively surfacing assignment requests, dynamic branded emojis, and fully customizable visual tagging systems.</p>
+                        <h3>Real-Time Sync</h3>
+                        <p>Board moves, task edits, and assignments propagate to every connected member over Pusher WebSockets — two people on the same board see one shared state, not two diverging ones.</p>
                     </div>
                     <div class="detail-feature-card">
                         <span class="detail-feature-num">04</span>
-                        <h3>Financial Intelligence</h3>
-                        <p>Full lifecycle invoice handling embedded tightly against project stages coupled directly with live Dashboards plotting overhead costs, global gateway connections (Stripe/Razorpay), and strict Admin-only lockdowns over fiscal domains.</p>
+                        <h3>AI Action-Item Extraction</h3>
+                        <p>A Groq LLM stream reads notes written in the block editor and pulls the action items out of them, creating Kanban tasks directly — turning freeform writing into tracked work without manual transcription.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">05</span>
+                        <h3>Notion-Style Editor</h3>
+                        <p>A block-based rich-text editor for briefs, specs, and meeting notes, kept inside the same workspace as the board so documents and the tasks they describe never drift apart.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">06</span>
+                        <h3>Invoicing &amp; Dual-Gateway Payments</h3>
+                        <p>Invoicing and billable time tracking tied to projects, with payments through Stripe and Razorpay side by side so both international and Indian customers can be charged from one flow.</p>
                     </div>
                 </div>
             </div>
 
             <div class="detail-section">
-                <h2 class="detail-section-title">Architecture & Technical Decisions</h2>
+                <h2 class="detail-section-title">Architecture &amp; Technical Decisions</h2>
                 <div class="detail-text">
-                    <p>Fully utilizing the powers introduced in <strong>Next.js 14 (App Router)</strong>, handling complex Server Actions and Edge APIs entirely integrated inside a single scalable monorepo architecture.</p>
-                    <p>The foundation is deeply tied into <strong>PostgreSQL</strong> backed securely by <strong>Prisma ORM</strong>, granting immaculate type-safety propagating end-to-end natively across server schemas straight down to the interface layers. Authentication loops harness NextAuth v5.</p>
+                    <p><strong>Why tenancy is a schema concern, not a filter.</strong> With 20+ models, isolation enforced by remembering to add a <code>WHERE organizationId</code> to every query is isolation waiting to fail. Tenancy is modelled in the schema and threaded through the data-access layer, so the safe query is the default one.</p>
+                    <p><strong>Why Prisma with PostgreSQL.</strong> Prisma gives one generated type surface shared by server actions and the interface, so a schema change surfaces as a compile error rather than a runtime shape mismatch — which matters far more at 20+ models than at five.</p>
+                    <p><strong>Why Pusher rather than a self-managed socket layer.</strong> The collaboration requirement was reliable fan-out to everyone in an organization, not custom transport behaviour. A managed WebSocket service delivers that without running socket infrastructure next to a serverless Next.js deployment.</p>
+                    <p><strong>Why two payment gateways.</strong> Stripe covers international customers; Razorpay is what actually works for Indian ones. Supporting both behind a single billing flow was a product requirement rather than a preference.</p>
+                    <p><strong>Why Groq for the LLM path.</strong> Action-item extraction happens while someone is writing, so tokens need to stream back fast enough that the feature feels like part of the editor rather than a job that was submitted.</p>
                 </div>
             </div>
 
@@ -106,26 +145,26 @@
                 <div class="detail-stack-grid">
                     <div class="detail-stack-group">
                         <h4>Frontend</h4>
-                        <div class="stags"><span>Next.js 14</span><span>Tailwind CSS</span><span>Framer Motion</span><span>Shadcn/UI</span><span>Recharts</span><span>Tiptap</span></div>
+                        <div class="stags"><span>Next.js 14</span><span>TypeScript</span><span>Tailwind CSS</span><span>Framer Motion</span><span>Shadcn/UI</span><span>Recharts</span></div>
                     </div>
                     <div class="detail-stack-group">
                         <h4>Backend</h4>
-                        <div class="stags"><span>Next.js API</span><span>NextAuth v5</span><span>Prisma</span><span>AI SDK</span></div>
+                        <div class="stags"><span>Next.js Server Actions</span><span>NextAuth v5</span><span>Prisma ORM</span><span>OAuth</span></div>
                     </div>
                     <div class="detail-stack-group">
-                        <h4>Database</h4>
-                        <div class="stags"><span>PostgreSQL</span></div>
+                        <h4>Data &amp; Real-Time</h4>
+                        <div class="stags"><span>PostgreSQL</span><span>Pusher WebSockets</span></div>
                     </div>
                     <div class="detail-stack-group">
                         <h4>Services</h4>
-                        <div class="stags"><span>Stripe</span><span>Razorpay</span><span>Groq/OpenAI</span><span>Resend</span></div>
+                        <div class="stags"><span>Groq</span><span>Stripe</span><span>Razorpay</span></div>
                     </div>
                 </div>
             </div>
 
             <div class="detail-bottom-nav">
-                <a href="aerolith.html" class="detail-bottom-link">← Previous: AEROLITH</a>
-                <a href="index.html#work" class="detail-bottom-link">Back to Work ↗</a>
+                <a href="llm-platform.html" class="detail-bottom-link">← Previous: LLM Serving Platform</a>
+                <a href="reviewcode.html" class="detail-bottom-link">Next: ReviewCode →</a>
             </div>
 
         </div>

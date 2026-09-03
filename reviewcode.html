@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviewCode — Kartikeya Nainkhwal</title>
+    <meta name="description" content="ReviewCode — a GitHub App that posts AI-generated inline pull-request reviews, flagging SQL-injection risks, off-by-one bugs, and slow queries.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>K</text></svg>">
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <section class="detail-page">
+        <div class="detail-content">
+
+            <div class="detail-nav">
+                <a href="index.html#work" class="back magnetic">← Back to Builds</a>
+                <span class="detail-num">03 / 04</span>
+            </div>
+
+            <div class="detail-hero">
+                <span class="detail-tag">GitHub App / AI Tooling</span>
+                <h1 class="detail-title">ReviewCode</h1>
+                <p class="detail-subtitle">An AI code reviewer that installs as a GitHub App. It wakes on pull-request webhooks, reads the diff, and posts inline review comments that name a specific defect and suggest a concrete fix — before a human reviewer opens the tab.</p>
+            </div>
+
+            <div class="detail-banner reviewcode">
+                <div class="detail-banner-inner">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 14l-8 10 8 10M30 14l8 10-8 10"/><path d="M26 10 22 38"/></svg>
+                    <span>Automated Pull-Request Review</span>
+                </div>
+            </div>
+
+            <div class="detail-meta">
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Role</span>
+                    <span class="detail-meta-value">Sole Author — Full-Stack</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Type</span>
+                    <span class="detail-meta-value">GitHub App + Dashboard</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Model</span>
+                    <span class="detail-meta-value">Llama 3 70B</span>
+                </div>
+                <div class="detail-meta-item">
+                    <span class="detail-meta-label">Queue</span>
+                    <span class="detail-meta-value">BullMQ + Upstash Redis</span>
+                </div>
+            </div>
+
+            <div class="detail-links">
+                <a href="https://github.com/KartikeyaNainkhwal/reviewbot" target="_blank" rel="noopener" class="detail-repo magnetic">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    View Repository ↗
+                </a>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Overview</h2>
+                <div class="detail-text">
+                    <p>Code review is where most bugs are supposed to get caught, and it is also the step most likely to be rushed. ReviewCode takes the first pass: it installs as a GitHub App, subscribes to pull-request webhooks, and posts its findings as inline comments on the exact lines they concern.</p>
+                    <p>The reviews are deliberately specific. Rather than generic style notes, it targets classes of defect worth a human's attention — <strong>SQL-injection risks</strong>, <strong>off-by-one bugs</strong>, and <strong>slow queries</strong> — and each comment carries a concrete fix suggestion instead of just a warning.</p>
+                    <p>Around that sits the infrastructure that makes it usable on a real repository: a job queue so a burst of webhooks never loses a review, severity tags and slash commands for triage inside the PR, and a dashboard for looking at review activity per repo.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Key Features</h2>
+                <div class="detail-features-grid">
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">01</span>
+                        <h3>Webhook-Driven Inline Reviews</h3>
+                        <p>Listens to pull-request webhooks and posts AI-generated reviews as inline comments anchored to the lines they refer to — the review arrives where the code is, not as a summary at the bottom of the thread.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">02</span>
+                        <h3>Defect-Focused Analysis</h3>
+                        <p>Flags SQL-injection risks, off-by-one bugs, and slow queries, and pairs each finding with a concrete fix suggestion so the comment is actionable rather than advisory.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">03</span>
+                        <h3>Burst-Safe Queueing</h3>
+                        <p>Reviews are queued through BullMQ backed by Upstash Redis. A push that opens many pull requests at once produces a backlog that drains, not dropped jobs — webhook delivery and model inference are decoupled by design.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">04</span>
+                        <h3>Severity Tags &amp; Slash Commands</h3>
+                        <p>Findings carry severity tags so a reviewer can triage at a glance, and slash commands let the team re-run or scope a review from inside the pull request without leaving GitHub.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">05</span>
+                        <h3>Dashboard with GitHub OAuth</h3>
+                        <p>Sign in with GitHub to see per-repo review stats — what has been reviewed, what was found, and where the app is installed.</p>
+                    </div>
+                    <div class="detail-feature-card">
+                        <span class="detail-feature-num">06</span>
+                        <h3>Llama 3 70B Reasoning</h3>
+                        <p>Diff context is assembled into prompts for Llama 3 70B, which produces the findings the app then maps back onto specific file positions in the pull request.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Architecture &amp; Technical Decisions</h2>
+                <div class="detail-text">
+                    <p><strong>Why a queue sits between the webhook and the model.</strong> GitHub expects a webhook response quickly, while a model review takes far longer than that budget. Acknowledging the webhook and handing the work to <strong>BullMQ</strong> keeps deliveries from timing out, and means a burst of activity produces a backlog that drains rather than reviews that silently vanish.</p>
+                    <p><strong>Why Upstash Redis.</strong> The queue needs to be durable across deploys without operating a Redis server alongside a serverless-friendly Next.js app, which is exactly the tradeoff a managed Redis makes for you.</p>
+                    <p><strong>Why inline comments rather than a summary.</strong> A finding is only useful if it is attached to the line it concerns. Mapping model output back onto diff positions is the harder path, but it is what makes the review feel like a reviewer instead of a report.</p>
+                    <p><strong>Why a GitHub App and not an Action.</strong> An App installs once per organization, carries its own identity on the comments it posts, and can serve a dashboard — none of which fits neatly into a per-repo workflow file.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Tech Stack</h2>
+                <div class="detail-stack-grid">
+                    <div class="detail-stack-group">
+                        <h4>Application</h4>
+                        <div class="stags"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Queue &amp; State</h4>
+                        <div class="stags"><span>BullMQ</span><span>Upstash Redis</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>AI</h4>
+                        <div class="stags"><span>Llama 3 70B</span></div>
+                    </div>
+                    <div class="detail-stack-group">
+                        <h4>Integration</h4>
+                        <div class="stags"><span>GitHub API</span><span>GitHub Apps</span><span>GitHub OAuth</span><span>Webhooks</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-bottom-nav">
+                <a href="nexus.html" class="detail-bottom-link">← Previous: Nexus</a>
+                <a href="thermoelectric.html" class="detail-bottom-link">Next: Active Learning →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
